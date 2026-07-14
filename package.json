@@ -1,0 +1,20 @@
+{
+  "name": "com.hellodev.bootstrap",
+  "version": "1.4.0",
+  "displayName": "HelloDev Bootstrap",
+  "description": "System initialization framework for Unity with named groups. Organize systems into logical groups (Essentials, UI, Content) for clear initialization order. Includes Update System for centralized update management.",
+  "unity": "2021.3",
+  "keywords": [
+    "bootstrap",
+    "initialization",
+    "game",
+    "startup",
+    "manager"
+  ],
+  "author": {
+    "name": "HelloDev"
+  },
+  "dependencies": {
+    "com.hellodev.utils": "1.5.0"
+  }
+}

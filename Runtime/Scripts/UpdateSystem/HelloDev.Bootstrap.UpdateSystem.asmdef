@@ -1,0 +1,17 @@
+{
+    "name": "HelloDev.Bootstrap.UpdateSystem",
+    "rootNamespace": "HelloDev.Bootstrap.UpdateSystem",
+    "references": [
+        "HelloDev.Utils",
+        "HelloDev.Bootstrap"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

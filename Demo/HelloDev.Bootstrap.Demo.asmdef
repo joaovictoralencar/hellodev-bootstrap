@@ -1,0 +1,23 @@
+{
+    "name": "HelloDev.Bootstrap.Demo",
+    "rootNamespace": "HelloDev.Bootstrap.UpdateSystem.Demo",
+    "references": [
+        "HelloDev.Bootstrap",
+        "HelloDev.Bootstrap.UpdateSystem",
+        "HelloDev.Utils",
+        "Unity.Collections",
+        "Unity.Jobs",
+        "Unity.Burst",
+        "Unity.Mathematics",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

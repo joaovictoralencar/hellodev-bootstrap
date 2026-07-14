@@ -1,0 +1,21 @@
+{
+    "name": "HelloDev.Bootstrap.Demo.Editor",
+    "rootNamespace": "HelloDev.Bootstrap.UpdateSystem.Demo.Editor",
+    "references": [
+        "HelloDev.Bootstrap",
+        "HelloDev.Bootstrap.UpdateSystem",
+        "HelloDev.Bootstrap.Demo",
+        "HelloDev.Utils"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
