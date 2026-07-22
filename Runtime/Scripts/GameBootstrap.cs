@@ -3,9 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 using HelloDev.Logging;
 using HelloDev.Utils;
 using UnityEngine;
+using static System.Threading.Tasks.Task;
 using Logger = HelloDev.Logging.Logger;
 #if ODIN_INSPECTOR
 using Sirenix.OdinInspector;
@@ -293,7 +295,7 @@ namespace HelloDev.Bootstrap
         /// Initializes systems in config list order (no phase grouping).
         /// Used when systems are configured in the groups list.
         /// </summary>
-        private async Task InitializeInOrderAsync()
+        private async UniTask InitializeInOrderAsync()
         {
             CurrentPhase = "Initializing";
             int totalIndex = 0;
@@ -330,8 +332,8 @@ namespace HelloDev.Bootstrap
                         // Pass context before initialization
                         system.ReceiveContext(_context);
 
-                        var initTask = system.InitializeAsync();
-                        var timeoutTask = Task.Delay(TimeSpan.FromSeconds(initializationTimeout), _cancellationTokenSource.Token);
+                        Task initTask = system.InitializeAsync().AsTask();
+                        Task timeoutTask = Task.Delay(TimeSpan.FromSeconds(initializationTimeout), _cancellationTokenSource.Token);
 
                         var completedTask = await Task.WhenAny(initTask, timeoutTask);
 
@@ -365,7 +367,7 @@ namespace HelloDev.Bootstrap
         /// Initializes systems in discovery order.
         /// Used when auto-discovering systems (fallback mode).
         /// </summary>
-        private async Task InitializeByDiscoveryOrderAsync()
+        private async UniTask InitializeByDiscoveryOrderAsync()
         {
             CurrentPhase = "Initializing";
 
@@ -373,9 +375,9 @@ namespace HelloDev.Bootstrap
             {
                 _cancellationTokenSource.Token.ThrowIfCancellationRequested();
 
-                var system = _systems[i];
-                var mono = system as MonoBehaviour;
-                var systemName = mono?.GetType().Name ?? "Unknown";
+                IBootstrapInitializable system = _systems[i];
+                MonoBehaviour mono = system as MonoBehaviour;
+                string systemName = mono?.GetType().Name ?? "Unknown";
 
                 try
                 {
@@ -389,10 +391,10 @@ namespace HelloDev.Bootstrap
 
                     system.ReceiveContext(_context);
 
-                    var initTask = system.InitializeAsync();
-                    var timeoutTask = Task.Delay(TimeSpan.FromSeconds(initializationTimeout), _cancellationTokenSource.Token);
+                    Task initTask = system.InitializeAsync().AsTask();
+                    Task timeoutTask = Delay(TimeSpan.FromSeconds(initializationTimeout), _cancellationTokenSource.Token);
 
-                    var completedTask = await Task.WhenAny(initTask, timeoutTask);
+                    Task completedTask = await WhenAny(initTask, timeoutTask);
 
                     if (completedTask == timeoutTask)
                     {

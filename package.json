@@ -1,6 +1,6 @@
 {
   "name": "com.hellodev.bootstrap",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "displayName": "HelloDev Bootstrap",
   "description": "System initialization framework for Unity with named groups. Organize systems into logical groups (Essentials, UI, Content) for clear initialization order. Includes Update System for centralized update management.",
   "unity": "6000.0",
@@ -18,8 +18,11 @@
     "url": ""
   },
   "license": "MIT",
-  "type": "library",
+  "repository": {
+    "url": "https://github.com/joaovictoralencar/hellodev-bootstrap.git",
+    "type": "git"
+  },
   "dependencies": {
-    "com.hellodev.utils": "https://github.com/joaovictoralencar/hellodev-utils.git#v1.0.7"
+    "com.hellodev.utils": "1.1.1"
   }
 }

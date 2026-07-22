@@ -2,7 +2,8 @@
     "name": "HelloDev.Bootstrap",
     "rootNamespace": "HelloDev.Bootstrap",
     "references": [
-        "HelloDev.Utils"
+        "HelloDev.Utils",
+        "UniTask"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

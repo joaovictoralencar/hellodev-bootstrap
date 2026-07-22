@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 using HelloDev.Utils;
 using UnityEngine;
 #if ODIN_INSPECTOR
@@ -160,13 +161,13 @@ namespace HelloDev.Bootstrap.UpdateSystem
         }
 
         /// <inheritdoc/>
-        public Task InitializeAsync()
+        public async UniTask InitializeAsync()
         {
             if (_manager == null)
                 _manager = new UpdateManager();
 
             if (_manager.IsInitialized)
-                return Task.CompletedTask;
+                return;
 
             _manager.Initialize();
 
@@ -176,10 +177,9 @@ namespace HelloDev.Bootstrap.UpdateSystem
             // Self-register to context
             _context?.Register<IUpdateManager>(_manager);
 
-            if (enableDebugLogging)
-                Debug.Log($"[UpdateManager] Initialized with {_manager.Count} entries");
+            if (enableDebugLogging) Debug.Log($"[UpdateManager] Initialized with {_manager.Count} entries");
 
-            return Task.CompletedTask;
+            return;
         }
 
         /// <inheritdoc/>
